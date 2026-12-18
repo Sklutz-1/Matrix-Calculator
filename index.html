@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Matrix Calculator</h1>
+      <p>Click a square to type a number. Use <strong>+</strong> to add a row or column.</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Matrix operations">
+      <button class="tab" role="tab" data-target="add" aria-selected="true">Addition</button>
+      <button class="tab" role="tab" data-target="multiply" aria-selected="false">Multiplication</button>
+      <button class="tab" role="tab" data-target="transpose" aria-selected="false">Transpose</button>
+      <button class="tab" role="tab" data-target="determinant" aria-selected="false">Determinant</button>
+      <button class="tab" role="tab" data-target="inverse" aria-selected="false">Inverse</button>
+    </nav>
+
+    <main>
+      <section class="panel" id="panel-add" data-op="add" role="tabpanel">
+        <div class="panel-head">
+          <h2>Addition</h2>
+          <p>Both matrices must have the same number of rows and columns.</p>
+        </div>
+        <div class="editors"></div>
+        <div class="actions"><button type="button" class="btn primary calc">Add A + B</button></div>
+        <div class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="panel-multiply" data-op="multiply" role="tabpanel" hidden>
+        <div class="panel-head">
+          <h2>Multiplication</h2>
+          <p>The number of columns in A must equal the number of rows in B.</p>
+        </div>
+        <div class="editors"></div>
+        <div class="actions"><button type="button" class="btn primary calc">Multiply A × B</button></div>
+        <div class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="panel-transpose" data-op="transpose" role="tabpanel" hidden>
+        <div class="panel-head">
+          <h2>Transpose</h2>
+          <p>Rows become columns. Works on any matrix.</p>
+        </div>
+        <div class="editors"></div>
+        <div class="actions"><button type="button" class="btn primary calc">Transpose A</button></div>
+        <div class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="panel-determinant" data-op="determinant" role="tabpanel" hidden>
+        <div class="panel-head">
+          <h2>Determinant</h2>
+          <p>The matrix must be square (same number of rows and columns).</p>
+        </div>
+        <div class="editors"></div>
+        <div class="actions"><button type="button" class="btn primary calc">Find det(A)</button></div>
+        <div class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="panel-inverse" data-op="inverse" role="tabpanel" hidden>
+        <div class="panel-head">
+          <h2>Inverse</h2>
+          <p>The matrix must be square and its determinant must not be 0.</p>
+        </div>
+        <div class="editors"></div>
+        <div class="actions"><button type="button" class="btn primary calc">Find A⁻¹</button></div>
+        <div class="result" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
